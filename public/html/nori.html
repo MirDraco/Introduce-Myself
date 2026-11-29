@@ -1,52 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Mir">
-    <meta name="description" content="Mir's personal website">
+    <meta name="description" content="Nori — Lemon Dragon. Mir의 캐릭터 시트와 그림 모음">
     <title>Nori</title>
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/nori.css">
-    <link rel="icon" href="../image/nori/icon.PNG" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!--사진 확대 라이브러리-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <link rel="icon" href="/image/nori/icon.PNG">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/nori.css">
 </head>
-<script src="js/theme-effects.js"></script>
-<body>
+<body data-character="nori">
     <header>
-        <div class="logo"><img src="../image/nori/icon.PNG" class="logo-img"></div>
+        <a href="/" class="logo"><img src="/image/nori/icon.PNG" class="logo-img" alt="Mir"></a>
         <nav class="header-nav">
-            <a href="/" title="home" class="nav-button">Home</a>
-            <a href="/my-characters" title="my character" class="nav-button">Character</a>
-            <!--미래에 만들어올 메뉴 부분-->
-            <a href="/blog" title="my blog" class="nav-button">Blog</a>
-            <a href="/whoami" title="About me" class="nav-button">About</a>
-            <a id="auth-btn" href="login" class="nav-button">로그인</a>
-            <label class="nav-button" style="cursor: pointer;">
-                <input type="checkbox" id="nori-theme-toggle" style="display: none;">
-                Theme Switch
-            </label>
+            <a href="/" class="nav-button">Home</a>
+            <a href="/my-characters" class="nav-button">Character</a>
+            <a href="/whoami" class="nav-button">About</a>
         </nav>
     </header>
-    <h1>Nori</h1>
-    <h2>Lemon Dragon</h2>
-    <!--시트지 컨테이너-->
-    <div class="sheet-container">
-        <img src="../image/nori/nori-sheet.PNG" class="character-sheet" alt="Nori Sheet" id="nori">
-    </div>
-    <div class="picture-container">
-    </div>
+    <main>
+        <h1>Nori</h1>
+        <h2>Lemon Dragon</h2>
+        <div class="sheet-container">
+            <img src="/image/nori/nori-sheet.PNG" class="character-sheet" alt="Nori 캐릭터 시트" id="nori">
+        </div>
+        <p class="gallery-status">그림을 불러오는 중…</p>
+        <div class="picture-container"></div>
+    </main>
     <footer id="footer">
         <p id="copyright">ⓒ 2025 Mir All rights reserved.</p>
     </footer>
-    <script type="module" src="../js/auth.js"></script>
-</body>
 
+    <dialog class="lightbox" aria-label="그림 크게 보기">
+        <figure class="lightbox-inner">
+            <img src="" alt="">
+            <figcaption></figcaption>
+        </figure>
+        <button type="button" class="lb-btn lb-close" aria-label="닫기">&times;</button>
+        <button type="button" class="lb-btn lb-prev" aria-label="이전 그림">&#8249;</button>
+        <button type="button" class="lb-btn lb-next" aria-label="다음 그림">&#8250;</button>
+    </dialog>
+    <script type="module" src="/js/gallery.js"></script>
+</body>
 </html>

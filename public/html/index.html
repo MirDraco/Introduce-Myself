@@ -6,12 +6,10 @@
     <meta name="author" content="Mir">
     <meta name="description" content="Mir's personal website">
     <title>Mir</title>
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="icon" href="../image/nori/icon.PNG" type="image/x-icon">
+    <link rel="icon" href="/image/nori/icon.PNG">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
     <div class="container">
@@ -25,18 +23,17 @@
         <!--버튼 추가하는 곳-->
         <div id="button-holder" class="slide-down-center delay-4">
             <a href="/whoami" class="btn">더 알아보기</a>
-            <a href="login" class="btn" id="auth-btn">로그인</a>
         </div>
 
             <!--소셜 미디어 표시하는 곳-->
             <div class="social-icons slide-down-center delay-5">
-                <a href="https://github.com/MirDraco" target="_blank" title="GitHub">
+                <a href="https://github.com/MirDraco" target="_blank" rel="noopener" title="GitHub">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://x.com/Mir__Draco" target="_blank" title="Twitter/X">
+                <a href="https://x.com/Mir__Draco" target="_blank" rel="noopener" title="Twitter/X">
                     <i class="fab fa-x-twitter"></i>
                 </a>
-                <a href="https://discord.com/users/904740301325893664" target="_blank" title="Discord">
+                <a href="https://discord.com/users/904740301325893664" target="_blank" rel="noopener" title="Discord">
                     <i class="fab fa-discord"></i>
                 </a>
             </div>
@@ -48,12 +45,11 @@
 
         <!-- 오른쪽 화면 -->
         <div id="screen-right">
-            <img id="my-image" src="../image/nori/index-image.PNG" alt="my OC Image">
+            <img id="my-image" src="/image/nori/index-image.PNG" alt="my OC Image">
         </div>
     </div>
+    <footer id="footer">
+        <p id="copyright">ⓒ 2025 Mir All rights reserved.</p>
+    </footer>
 </body>
-<footer id="footer">
-    <p id="copyright">ⓒ 2025 Mir All rights reserved.</p>
-</footer>
-<script type="module" src="../js/auth.js"></script>
 </html>

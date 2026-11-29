@@ -51,20 +51,6 @@ button.nav-button {
     font-family: inherit;
 }
 
-/* 로그인/로그아웃 버튼 전용 스타일 */
-#auth-btn {
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 18px; /* 다른 메뉴보다 조금 작게 설정 */
-    transition: all 0.3s ease;
-}
-
-#auth-btn:hover {
-    background-color: white;
-    color: #1d1d1d; /* 배경이 흰색이 되면 글자는 어둡게 */
-}
-
 /* body 기본 설정 */
 body {
     margin: 0;
@@ -72,24 +58,6 @@ body {
     background-color: #1d1d1d;
     color: white;
     transition: 0.5s;
-}
-
-/* 노리 테마*/
-.nori-theme {
-    background-color: #ffefb1;
-    color: #5D4037;
-}
-
-/* 루온 테마 */
-.ruon-theme {
-    background-color: #E0F2F1;
-    color: darkblue;
-}
-
-/* 라이 테마 */
-.lai-theme {
-    background-color: #FBF4F8;
-    color: #36454F;
 }
 
 /* 푸터 공통 스타일 */
@@ -203,38 +171,6 @@ h2 {
     }
 }
 
-/* --- CSS로 구현하는 테마 스위치 (JS 없음) --- */
-
-/* 노리 페이지에서 체크박스가 켜지면 */
-body:has(#nori-theme-toggle:checked) {
-    background-color: #ffefb1;
-    color: #5D4037;
-}
-/* 노리 테마 헤더 (갈색 톤) */
-body:has(#nori-theme-toggle:checked) header {
-    background-color: rgba(93, 64, 55, 0.8);
-}
-
-/* 라이 페이지에서 체크박스가 켜지면 */
-body:has(#lai-theme-toggle:checked) {
-    background-color: #FBF4F8;
-    color: #36454F;
-}
-/* 라이 테마 헤더 (차콜 톤) */
-body:has(#lai-theme-toggle:checked) header {
-    background-color: rgba(54, 69, 79, 0.8);
-}
-
-/* 루온 페이지에서 체크박스가 켜지면 */
-body:has(#ruon-theme-toggle:checked) {
-    background-color: #E0F2F1;
-    color: darkblue;
-}
-/* 루온 테마 헤더 (다크블루 톤) */
-body:has(#ruon-theme-toggle:checked) header {
-    background-color: rgba(0, 0, 139, 0.7);
-}
-
 /* --- 갤러리 Masonry 레이아웃 (핀터레스트 스타일) --- */
 .picture-container {
     column-count: 4; /* 기본 4열로 배치 */
@@ -245,6 +181,12 @@ body:has(#ruon-theme-toggle:checked) header {
 }
 
 .picture-item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
     break-inside: avoid; /* 이미지가 열 사이에서 잘리지 않도록 설정 */
     margin-bottom: 15px; /* 이미지 아래 간격 */
     border-radius: 10px;
@@ -270,50 +212,77 @@ body:has(#ruon-theme-toggle:checked) header {
     .picture-container { column-count: 2; }
 }
 
-/* --- 배경 파티클 효과 (공통) --- */
-
-/* 1. 레몬 (Nori) */
-.lemon-particle {
-    position: fixed;
-    top: -100px;
-    z-index: -1;
-    user-select: none;
-    pointer-events: none;
-    animation: fallRotate linear forwards;
-}
-@keyframes fallRotate {
-    to { transform: translateY(110vh) rotate(720deg); }
+.gallery-status {
+    text-align: center;
+    color: #aaa;
 }
 
-/* 2. 비눗방울 (Ruon) */
-.bubble-particle {
-    position: fixed;
-    bottom: -100px;
-    z-index: -1;
-    user-select: none;
-    pointer-events: none;
-    opacity: 0.7;
-    animation: riseSway linear forwards;
-}
-@keyframes riseSway {
-    0% { transform: translateY(0) translateX(0); }
-    25% { transform: translateY(-25vh) translateX(20px); }
-    50% { transform: translateY(-50vh) translateX(-20px); }
-    75% { transform: translateY(-75vh) translateX(20px); }
-    100% { transform: translateY(-110vh) translateX(0); }
+.character-sheet {
+    cursor: zoom-in;
 }
 
-/* 3. 꽃잎 (Lai) */
-.petal-particle {
-    position: fixed;
-    top: -100px;
-    z-index: -1;
-    user-select: none;
-    pointer-events: none;
-    animation: fallSway linear forwards;
+/* --- 사진 확대 (lightbox) --- */
+.lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
 }
-@keyframes fallSway {
-    0% { transform: translateY(0) rotate(0deg) translateX(0); }
-    50% { transform: translateY(50vh) rotate(90deg) translateX(-30px); }
-    100% { transform: translateY(110vh) rotate(180deg) translateX(0); }
+
+.lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.lightbox-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 56px 72px;
+    box-sizing: border-box;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.lightbox figcaption {
+    margin-top: 12px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.lb-btn {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.lb-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lb-close { top: 16px; right: 16px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+@media screen and (max-width: 768px) {
+    .lightbox-inner { padding: 64px 12px; }
+    .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
 }
