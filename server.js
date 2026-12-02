@@ -11,13 +11,14 @@ app.disable("x-powered-by"); // 서버 종류(Express)를 드러내지 않음
 //   · script: 자기 자신 + Firebase SDK(gstatic)
 //   · img: 자기 자신 + Firebase Storage(갤러리 이미지)
 //   · connect: Firestore API(갤러리 목록)
-//   · Cloudflare Web Analytics(방문자 통계): 스크립트는 static.cloudflareinsights.com, 전송은 cloudflareinsights.com
+//   · Cloudflare Web Analytics(방문자 통계): 스크립트는 static.cloudflareinsights.com,
+//     전송은 같은 도메인의 /cdn-cgi/rum('self') 또는 cloudflareinsights.com
 const csp = [
   "default-src 'none'",
   "script-src 'self' https://www.gstatic.com https://static.cloudflareinsights.com",
   "style-src 'self'",
   "img-src 'self' https://firebasestorage.googleapis.com",
-  "connect-src https://firestore.googleapis.com https://cloudflareinsights.com",
+  "connect-src 'self' https://firestore.googleapis.com https://cloudflareinsights.com",
   "font-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
