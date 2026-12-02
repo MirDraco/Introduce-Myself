@@ -18,6 +18,7 @@
 - **2025-09-26** : CSS Multi-column Layout을 활용한 Masonry 갤러리 구현
 - **2025-09-27** : 캐릭터별 압축 이미지 폴더 구조 정리 (`nori-compress/`, `lai-compress/`, `ruon-compress/`)
 - **2026-11-29** : 사이트 정리 — 블로그, 로그인/회원가입, 사진 업로드, 테마 스위치·파티클 효과 삭제. 갤러리는 읽기 전용으로 바꾸고, 사진 확대를 jQuery 없는 자체 lightbox로 교체. `PORT` 환경변수 지원, pm2 의존성 제거
+- **2026-12-02** : 보안 점검 후 수정 — Firebase 보안 규칙 파일 추가(`firebase/`), express·compression 취약점 패치, 보안 헤더(CSP 등) 추가, 외부 아이콘 CDN 제거(`public/icons/`), Docker 비root·읽기 전용 실행 및 포트를 localhost로 제한
 
 
 ---
@@ -44,6 +45,14 @@
 - [x] **서버 압축(Compression) 적용**: Gzip/Brotli 미들웨어 추가 완료
 - [ ] **이미지 포맷 변환**: PNG -> WebP 변환으로 용량 절감 필요
 - [ ] **이미지 사이즈 명시**: CLS 방지를 위한 width/height 속성 추가 필요
+
+---
+
+## 🔒 Firebase 보안 규칙
+사이트는 갤러리를 읽기만 하므로, Firebase 콘솔의 규칙을 저장소의 파일과 똑같이 맞춰 둔다.
+- Firestore: `firebase/firestore.rules` → Firebase 콘솔 › Firestore Database › 규칙
+- Storage: `firebase/storage.rules` → Firebase 콘솔 › Storage › 규칙
+- 그림 추가·삭제는 Firebase 콘솔에서 직접 한다 (사이트에는 쓰기 기능 없음)
 
 ---
 

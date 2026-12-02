@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Firestore 보안 규칙
+// 사이트는 캐릭터 갤러리를 "읽기"만 한다. 그림 추가/삭제는 Firebase 콘솔에서 직접 한다.
+// 적용: Firebase 콘솔 → Firestore Database → 규칙 탭에 이 파일 내용을 붙여넣고 "게시"
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 갤러리: 누구나 읽기 가능, 쓰기는 전부 거부
+    match /gallery/{docId} {
+      allow get: if true;
+      // 한 번에 가져올 수 있는 문서 수를 제한해 과도한 읽기(비용 남용)를 줄인다
+      allow list: if request.query.limit <= 300;
+      allow write: if false;
+    }
+
+    // 그 밖의 모든 컬렉션(users, posts 등): 읽기/쓰기 전부 거부
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

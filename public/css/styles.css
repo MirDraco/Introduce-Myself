@@ -190,26 +190,20 @@ body {
     text-decoration: underline;
 }
 .social-icons a {
-    color: #cccccc;
-    font-size: 32px;
+    display: block;
+    opacity: 0.75;
     text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons img {
+    width: 32px;
+    height: 32px;
 }
 
 .social-icons a:hover {
+    opacity: 1;
     transform: translateY(-3px);
-}
-
-.social-icons a[href*="github"]:hover {
-    color: #ffffff;
-}
-
-.social-icons a[href*="twitter"]:hover {
-    color: #1da1f2;
-}
-
-.social-icons a[href*="discord"]:hover {
-    color: #7289da;
 }
 
 
@@ -353,8 +347,9 @@ body {
         width: 100%;
     }
 
-    .social-icons a {
-        font-size: 28px;
+    .social-icons img {
+        width: 28px;
+        height: 28px;
     }
 
     /* 연락처 정보 모바일 스타일 */
@@ -424,8 +419,9 @@ body {
         gap: 15px;
     }
 
-    .social-icons a {
-        font-size: 24px;
+    .social-icons img {
+        width: 24px;
+        height: 24px;
     }
 
     .contact-info {

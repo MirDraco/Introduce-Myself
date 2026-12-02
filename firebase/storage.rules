@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Cloud Storage 보안 규칙
+// 갤러리 이미지 파일만 읽기 허용, 업로드/삭제/목록 조회는 전부 거부.
+// 적용: Firebase 콘솔 → Storage → 규칙 탭에 이 파일 내용을 붙여넣고 "게시"
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // 갤러리 이미지: 개별 파일 읽기만 허용 (목록 조회는 불가)
+    match /images/{character}/{fileName} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // 그 밖의 모든 경로: 전부 거부
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

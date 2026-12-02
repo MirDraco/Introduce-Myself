@@ -7,6 +7,7 @@ import {
   where,
   orderBy,
   getDocs,
+  limit,
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-lite.js";
 
 const app = initializeApp({
@@ -65,7 +66,9 @@ sheet?.addEventListener("click", () => open([{ src: sheet.src, title: sheet.alt 
 
 async function loadGallery() {
   try {
-    const q = query(collection(db, "gallery"), where("character", "==", character), orderBy("createdAt", "asc"));
+    const q = query(collection(db, "gallery"), where("character", "==", character), orderBy("createdAt", "asc"),
+      limit(300), // Firestore 규칙과 맞춘 최대 개수
+    );
     const snapshot = await getDocs(q);
     const list = snapshot.docs.map((doc) => {
       const data = doc.data();
